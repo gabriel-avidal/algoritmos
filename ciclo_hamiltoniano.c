@@ -10,7 +10,13 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <sys/time.h>
-#define TOT_V 10
+
+// Abaixo, estão algumas bibliotecas de diferentes grafos.
+// Por padrão, o primeiro grafo de 9 vértices é o selecionado.
+// Para alternar entre os outros grafos, descomente o grafo específico e comente o anterior.
+#include "grafo_9_vertices.h"
+//#include "grafo_20_vertices_dodecaedro.h"
+//#include "grafo_29_vertices_bipartido.h"
 
 // funcao que imprime o ciclo contido no vetor ciclohc.
 // entrada: g (grafo): matriz com as informacoes das arestas do grafo
@@ -61,7 +67,6 @@ int encontra_ciclo_hamiltoniano(int g[TOT_V][TOT_V], int n, char rotulo[TOT_V]) 
     int encontrado = 0;
     int finalizado = 0;
     int ciclohc[n+1];
-    int direcao = 1;   // +1: segue adiante, -1: volta
     int i;
     for (i=0; i<n; i++) {
         ciclohc[i] = 0;
@@ -120,51 +125,18 @@ int verifica_consistencia_grafo(int g[TOT_V][TOT_V], int n) {
 }
 
 int main(void) {
-    //int g[TOT_V][TOT_V];
-    char rotulo[TOT_V] = {'a','b','c','d','e','f','g','h', 'i'};
     double start;
     double end;
     int i;
     int j;
-    // este grafo possui um ciclo hamiltoniano
-    // ajustar TOT_V para 10.(10 vertices)
-    /*int g[TOT_V][TOT_V] = {
-//   0 1 2 3 4 5 6 7 8 9
-    {0,0,1,0,0,1,1,1,0,0},
-    {0,0,1,1,0,1,1,1,0,0},
-    {1,1,0,1,0,0,0,0,0,0},
-    {0,1,1,0,0,1,1,0,0,0},
-    {0,0,0,0,0,0,1,1,0,1},
-    {1,1,0,1,0,0,0,0,0,0},
-    {1,1,0,1,1,0,0,0,1,0},
-    {1,1,0,0,1,0,0,0,1,1},
-    {0,0,0,0,0,0,1,1,0,1},
-    {0,0,0,0,1,0,0,1,1,0},
-    };*/
-    // este grafo nao possui um ciclo hamiltoniano
-    // ajustar TOT_V para 9. (9 vertices)
-    int g[TOT_V][TOT_V] = {
-        {0,1,0,0,0,0,1,0,0},
-        {1,0,1,0,0,0,0,0,0},
-        {0,1,0,1,0,0,0,1,1},
-        {0,0,1,0,1,0,0,0,0},
-        {0,0,0,1,0,1,0,0,0},
-        {0,0,0,0,1,0,1,1,1},
-        {1,0,0,0,0,1,0,0,0},
-        {0,0,1,0,0,1,0,0,0},
-        {0,0,1,0,0,1,0,0,0}
-    };
-
-
     struct timeval tstart, tend;
-
     gettimeofday(&tstart, NULL);
-
     if (!verifica_consistencia_grafo(g, TOT_V)) {
         printf("Grafo inconsistente. Encerrando programa...\n");
         return 1;
     }
     // procura um ciclo de Hamilton
+    printf("Procurando por um Ciclo Hamiltoniano no grafo...\n");
     if (encontra_ciclo_hamiltoniano(g, TOT_V, rotulo))
         printf("Encontrado um Ciclo Hamiltoniano.\n");
     else
