@@ -1,5 +1,5 @@
 // Biblioteca que implementa um grafo bi-partido 15-14, com 29 vértices.
-// Representação visual do grafo: grafo_29_vertices_bipartido.svg
+// Representação visual do grafo: grafo_bi_partido_15_14.svg
 // Autor: Gabriel Vidal, 2026
 // E-mail: gabriel@posgraduacao.uerj.br, gabriel@uerj.br
 
