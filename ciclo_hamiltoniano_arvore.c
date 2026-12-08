@@ -11,7 +11,7 @@
 // Por padrão, o primeiro grafo de 9 vértices é o selecionado.
 // Para alternar entre os outros grafos, descomente o grafo específico e comente o anterior.
 #include "grafo_9_vertices.h"
-//#include "grafo_20_vertices_dodecaedro.h"
+#//include "grafo_20_vertices_dodecaedro.h"
 //#include "grafo_29_vertices_bipartido.h"
 
 // funcao que imprime o ciclo contido no vetor ciclohc.
@@ -130,54 +130,21 @@ int verifica_consistencia_grafo(int g[TOT_V][TOT_V], int n) {
 }
 
 int main(void) {
-    //int g[TOT_V][TOT_V];
-    char rotulo[TOT_V] = {'a','b','c','d','e','f','g','h', 'i'};
     double start;
     double end;
     int i;
     int j;
-
-    // este grafo possui um ciclo hamiltoniano
-    /*int g[TOT_V][TOT_V] = {
-//   0 1 2 3 4 5 6 7 8 9
-    {0,0,1,0,0,1,1,1,0,0},
-    {0,0,1,1,0,1,1,1,0,0},
-    {1,1,0,1,0,0,0,0,0,0},
-    {0,1,1,0,0,1,1,0,0,0},
-    {0,0,0,0,0,0,1,1,0,1},
-    {1,1,0,1,0,0,0,0,0,0},
-    {1,1,0,1,1,0,0,0,1,0},
-    {1,1,0,0,1,0,0,0,1,1},
-    {0,0,0,0,0,0,1,1,0,1},
-    {0,0,0,0,1,0,0,1,1,0},
-    };*/
-    // este grafo nao possui um ciclo hamiltoniano
-    int g[TOT_V][TOT_V] = {
-        {0,1,0,0,0,0,1,0,0},
-        {1,0,1,0,0,0,0,0,0},
-        {0,1,0,1,0,0,0,1,1},
-        {0,0,1,0,1,0,0,0,0},
-        {0,0,0,1,0,1,0,0,0},
-        {0,0,0,0,1,0,1,1,1},
-        {1,0,0,0,0,1,0,0,0},
-        {0,0,1,0,0,1,0,0,0},
-        {0,0,1,0,0,1,0,0,0}
-    };
-
-
     struct timeval tstart, tend;
-
     gettimeofday(&tstart, NULL);
-
     if (!verifica_consistencia_grafo(g, TOT_V)) {
         printf("Grafo inconsistente. Encerrando programa...\n");
         return 1;
     }
     // procura um ciclo de Hamilton
     if (encontra_ciclo_hamiltoniano(g, TOT_V, rotulo))
-        printf("Encontrado um Ciclo Hamiltoniano.\n");
+        printf("Encontrado um ciclo de Hamilton.\n");
     else
-        printf("Nao foi encontrado um Ciclo Hamiltoniano.\n");
+        printf("Nao foi encontrado um ciclo de Hamilton.\n");
     gettimeofday(&tend, NULL);
     printf("%ld microseconds\n", ((tend.tv_sec * 1000000 + tend.tv_usec) - (tstart.tv_sec * 1000000 + tstart.tv_usec)));
     return 0;
